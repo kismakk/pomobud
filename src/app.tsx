@@ -7,6 +7,7 @@ const root = createRoot(document.getElementById('root') as HTMLElement);
 
 root.render(
     <React.StrictMode>
-        <h1>Hello react</h1>
+        <h1>Time to start tracking!</h1>
+        <p>Welcome to Pomobud, your personal time tracking app.</p>
     </React.StrictMode>
 );

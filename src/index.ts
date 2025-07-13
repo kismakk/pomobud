@@ -20,6 +20,27 @@ const createWindow = (): void => {
     },
   });
 
+  const isDev = !app.isPackaged;
+
+  mainWindow.webContents.session.webRequest.onHeadersReceived((details, callback) => {
+    const cspParts = [
+      "default-src 'self'",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' https://fonts.gstatic.com"
+    ];
+
+    if (isDev) {
+      cspParts[0] += " 'unsafe-eval'";
+    }
+
+    callback({
+      responseHeaders: {
+        ...details.responseHeaders,
+        'Content-Security-Policy': [cspParts.join('; ') + ';']
+      }
+    });
+  });
+
   // and load the index.html of the app.
   mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
 
